@@ -68,12 +68,11 @@ class ModWorkflowNotificationHelper
 
     public static function getListParams($listId)
     {
-        $listModel = JModelLegacy::getInstance('list', 'FabrikFEModel');
-        $listModel->setId($listId);
-        $formModel = $listModel->getFormModel();
-        $linkWhere = 'index.php?option=com_fabrik&view=list&listid=' . (int)$listId;
-        $listParams['listUrl'] = $linkWhere;
-        $listParams['label'] = $listModel->getTable()->label;
+        $app = Factory::getApplication();
+        $menu = $app->getMenu();
+        $menuLinked = $menu->getItems('link', "index.php?option=com_fabrik&view=list&listid={$listId}", true);
+        $listParams['listUrl'] = $menuLinked->alias."/list/{$listId}?wfl_action=list_requests#eventsContainer";
+        $listParams['label'] = $menuLinked->title;
         return $listParams;
     }
 }
