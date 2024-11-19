@@ -74,7 +74,7 @@ class ModWorkflowNotificationHelper
         $app = Factory::getApplication();
         $menu = $app->getMenu();
         $menuLinked = $menu->getItems('link', "index.php?option=com_fabrik&view=list&listid={$listId}", true);
-        $listParams['listUrl'] = $menuLinked->alias."/?wfl_action=list_requests#eventsContainer";
+        $listParams['listUrl'] = $menuLinked->route."/?wfl_action=list_requests#eventsContainer";
         $listParams['label'] = $menuLinked->title;
         return $listParams;
     }
