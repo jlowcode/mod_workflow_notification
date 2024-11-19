@@ -26,7 +26,7 @@ class ModWorkflowNotificationHelper
     {
         $notifcations = self::getNotifications($params);
 
-        $style = $notifcations == false ? 'color: #c2c1c1' : '';
+        $style = $notifcations == false ? 'color: #c2c1c1' : 'color: #FF8888';
         $display = $notifcations == false ? 'd-none' : '';
 
 
