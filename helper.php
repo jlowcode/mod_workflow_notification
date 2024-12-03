@@ -14,8 +14,6 @@
 
 use Joomla\CMS\Factory;
 
-require_once JPATH_BASE . '/components/com_fabrik/models/list.php';
-
 class ModWorkflowNotificationHelper
 {
     /**
@@ -56,7 +54,8 @@ class ModWorkflowNotificationHelper
 
     public static function getNotifications($params)
     {
-        $listModel = new FabrikFEModelList();
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
         JLoader::register('FieldsHelper', JPATH_ADMINISTRATOR . '/components/com_fields/helpers/fields.php');
         $userData = FieldsHelper::getFields('com_users.user', JFactory::getUser(), true);
         $reqs = json_decode($userData['0']->rawvalue)->requisicoes;
@@ -64,12 +63,10 @@ class ModWorkflowNotificationHelper
         if ($reqs != null) {
             $li = '';
             foreach ($reqs as $k => $v) {
-                $listModel->setId($v->lista);
-                $tableModel = $listModel->getTable();
-                $exist = $tableModel->get('db_table_name');
-                $listModel->reset();
+                $sql = "SELECT COUNT(*) FROM `#__fabrik_lists` WHERE id = {$v->lista};";
+                $db->setQuery($sql);
 
-                if(!$exist) continue;
+                if(!$db->loadResult()) continue;
 
                 $listParams = self::getListParams($v->lista);
                 $li .= "<li class='g-menu-item g-menu-item-type-url g-menu-item-340 '> <a class='g-menu-item-container' href='/{$listParams['listUrl']}' target='_blank' rel='noopener noreferrer'> <span class='g-menu-item-content'><span class='g-menu-item-title'>{$listParams['label']} ({$v->qtd})</span></span></a></li>";
