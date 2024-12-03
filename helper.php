@@ -12,7 +12,9 @@
  * other free or open source software licenses.
  */
 
- use Joomla\CMS\Factory;
+use Joomla\CMS\Factory;
+
+require_once JPATH_BASE . '/components/com_fabrik/models/list.php';
 
 class ModWorkflowNotificationHelper
 {
@@ -54,6 +56,7 @@ class ModWorkflowNotificationHelper
 
     public static function getNotifications($params)
     {
+        $listModel = new FabrikFEModelList();
         JLoader::register('FieldsHelper', JPATH_ADMINISTRATOR . '/components/com_fields/helpers/fields.php');
         $userData = FieldsHelper::getFields('com_users.user', JFactory::getUser(), true);
         $reqs = json_decode($userData['0']->rawvalue)->requisicoes;
@@ -61,6 +64,13 @@ class ModWorkflowNotificationHelper
         if ($reqs != null) {
             $li = '';
             foreach ($reqs as $k => $v) {
+                $listModel->setId($v->lista);
+                $tableModel = $listModel->getTable();
+                $exist = $tableModel->get('db_table_name');
+                $listModel->reset();
+
+                if(!$exist) continue;
+
                 $listParams = self::getListParams($v->lista);
                 $li .= "<li class='g-menu-item g-menu-item-type-url g-menu-item-340 '> <a class='g-menu-item-container' href='/{$listParams['listUrl']}' target='_blank' rel='noopener noreferrer'> <span class='g-menu-item-content'><span class='g-menu-item-title'>{$listParams['label']} ({$v->qtd})</span></span></a></li>";
             }
@@ -73,9 +83,15 @@ class ModWorkflowNotificationHelper
     {
         $app = Factory::getApplication();
         $menu = $app->getMenu();
-        $menuLinked = $menu->getItems('link', "index.php?option=com_fabrik&view=list&listid={$listId}", true);
-        $listParams['listUrl'] = $menuLinked->route."/?wfl_action=list_requests#eventsContainer";
+
+        $url = "index.php?option=com_fabrik&view=list&listid={$listId}";
+        $menuLinked = $menu->getItems('link', $url, true);
+        $routeList = $menuLinked->route;
+        $linkList = (isset($routeList) ? ($routeList . "/?wfl_action=list_requests#eventsContainer") : ($url . "&wfl_action=list_requests#eventsContainer"));
+
+        $listParams['listUrl'] = $linkList;
         $listParams['label'] = $menuLinked->title;
+
         return $listParams;
     }
 }
