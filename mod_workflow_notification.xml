@@ -2,7 +2,12 @@
 <extension type="module" version="3.1.0" client="site" method="upgrade">
     <name>Workflow Notification</name>
     <author>Jlowcode Organization</author>
-    <version>1.1</version>
+	<creationDate>March 2024</creationDate>
+	<copyright>Copyright (C) 2024 Jlowcode Org - All rights reserved.</copyright>
+	<license>GNU/GPL http://www.gnu.org/copyleft/gpl.html</license>
+	<authorEmail>contact@jlowcode.org</authorEmail>
+	<authorUrl>www.jlowcode.org</authorUrl>
+    <version>2.0</version>
     <description>Workflow Notification module.</description>
     <files>
         <filename>mod_workflow_notification.xml</filename>

@@ -16,48 +16,14 @@ use Joomla\CMS\Factory;
 
 class ModWorkflowNotificationHelper
 {
-    /**
-     *
-     * @param   array  $params An object containing the module parameters
-     *
-     * @access public
-     */
-    public static function init($params)
-    {
-        $notifcations = self::getNotifications($params);
-
-        $style = $notifcations == false ? 'color: #c2c1c1' : 'color: #FF8888';
-        $display = $notifcations == false ? 'd-none' : '';
-
-
-        return "<nav class='g-main-nav' data-g-hover-expand='true'>
-                    <ul class='g-toplevel'>
-                        <li class='g-menu-item g-menu-item-255 g-menu-item-type-separator g-parent g-standard'>
-                            <div class='g-menu-item-container' data-g-menuparent=''> <span class='g-separator g-menu-item-content'>
-                                    <span class='g-menu-item-title'><i class='fa-solid fa-bell' style='{$style}'></i></span>
-                                </span>
-                                <span class='g-menu-parent-indicator {$display}'></span>
-                            </div>
-                           <ul class='g-dropdown g-dropdown-right g-fade g-inactive {$display}'>
-                                <li class='g-dropdown-column'>
-                                    <div class='g-grid'>
-                                        <div class='g-block size-100'>
-                                            <ul class='g-sublevel'>{$notifcations}</ul>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </nav>";
-    }
+    public static $count = 0;
 
     public static function getNotifications($params)
     {
         $db = Factory::getContainer()->get('DatabaseDriver');
 
         JLoader::register('FieldsHelper', JPATH_ADMINISTRATOR . '/components/com_fields/helpers/fields.php');
-        $userData = FieldsHelper::getFields('com_users.user', JFactory::getUser(), true);
+        $userData = FieldsHelper::getFields('com_users.user', Factory::getApplication()->getIdentity(), true);
         $reqs = json_decode($userData['0']->rawvalue)->requisicoes;
 
         if ($reqs != null) {
@@ -70,6 +36,7 @@ class ModWorkflowNotificationHelper
 
                 $listParams = self::getListParams($v->lista);
                 $li .= "<li class='g-menu-item g-menu-item-type-url g-menu-item-340 '> <a class='g-menu-item-container' href='/{$listParams['listUrl']}' target='_blank' rel='noopener noreferrer'> <span class='g-menu-item-content'><span class='g-menu-item-title'>{$listParams['label']} ({$v->qtd})</span></span></a></li>";
+                self::$count += $v->qtd;
             }
             return $li;
         }
