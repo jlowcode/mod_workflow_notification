@@ -35,8 +35,7 @@ class ModWorkflowNotificationHelper
                 if(!$db->loadResult()) continue;
 
                 $listParams = self::getListParams($v->lista);
-                $li .= "<li class='g-menu-item g-menu-item-type-url g-menu-item-340 '> <a class='g-menu-item-container' href='/{$listParams['listUrl']}' target='_blank' rel='noopener noreferrer'> <span class='g-menu-item-content'><span class='g-menu-item-title'>{$listParams['label']} ({$v->qtd})</span></span></a></li>";
-                self::$count += $v->qtd;
+                $li .= "<li class='g-menu-item g-menu-item-type-url g-menu-item-340 '> <a class='g-menu-item-container' href='/{$listParams['listUrl']}' target='_self' rel='noopener noreferrer'> <span class='g-menu-item-content'><span class='g-menu-item-title'>{$listParams['label']} ({$v->qtd})</span></span></a></li>";
             }
             return $li;
         }
