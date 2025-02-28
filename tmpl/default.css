@@ -1,0 +1,28 @@
+/*
+    Css to module workflow notification
+*/
+.bell-notifications {
+    background-color: rgba(220, 226, 249, 1);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 5px;
+    display: flex;
+    align-self: center;
+}
+
+.bell-notifications img {
+    padding: 5px;
+}
+
+#qtn-notifications {
+    padding: 6px 12px;
+    border-radius: 50%;
+    height: 36px;
+    color: #fff !important;
+    z-index: 100;
+    font-size: 12px;
+    display: flex;
+    align-self: center;
+    align-items: center;
+}
