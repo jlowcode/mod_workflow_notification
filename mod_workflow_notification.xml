@@ -7,7 +7,7 @@
 	<license>GNU/GPL http://www.gnu.org/copyleft/gpl.html</license>
 	<authorEmail>contact@jlowcode.org</authorEmail>
 	<authorUrl>www.jlowcode.org</authorUrl>
-    <version>2.0</version>
+    <version>2.1</version>
     <description>Workflow Notification module.</description>
     <files>
         <filename>mod_workflow_notification.xml</filename>
