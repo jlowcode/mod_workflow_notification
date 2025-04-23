@@ -23,15 +23,13 @@ HTMLHelper::stylesheet('modules/mod_workflow_notification/tmpl/default.css');
 $user = Factory::getUser();
 $status = $user->guest;
 
-$notifications = isset($_SESSION['notifications']) ? $_SESSION['notifications'] : ModWorkflowNotificationHelper::getNotifications($params);
-$numberNotifications = isset($_SESSION['notificationsCount']) ? $_SESSION['notificationsCount'] : ModWorkflowNotificationHelper::$count;
+$notifications = ModWorkflowNotificationHelper::getNotifications($params);
+$numberNotifications = ModWorkflowNotificationHelper::$count;
 
 $style = $notifications == false ? 'background-color: #c2c1c1' : 'background-color: rgba(179, 38, 30, 1)';
 $display = $notifications == false ? 'd-none' : '';
 $count = $numberNotifications > 99 ? '+99' : $numberNotifications;
 
-$_SESSION['notifications'] = $notifications;
-$_SESSION['notificationsCount'] = $numberNotifications;
 ?>
 
 <?php if(!$user->guest) : ?>
