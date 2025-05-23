@@ -28,7 +28,7 @@ class ModWorkflowNotificationHelper
         if($user->guest) return;
 
         $query = $db->getQuery(true);
-        $query->select($db->qn(["r.req_id", "r.req_request_type_id", "r.req_list_id", "r.form_Data", "r.req_reviewers_votes"]))
+        $query->select($db->qn(["r.req_id", "r.req_request_type_id", "r.req_list_id", "r.form_Data", "r.req_reviewers_votes", "r.req_owner_id", "r.req_user_id"]))
             ->from($db->qn("#__fabrik_requests", "r"))
             ->join("INNER", $db->qn("#__fabrik_lists", "l") . " ON " . $db->qn("l.id") . " = " . $db->qn("r.req_list_id"))
             ->where($db->qn("r.req_status") . " = " . $db->q("verify"))
@@ -38,17 +38,16 @@ class ModWorkflowNotificationHelper
         $requests = $db->loadObjectList();
 
         foreach ($requests as $request) {
-            $listId = $request->req_list_id;
-            $reviewersVotes = explode(',', $request->req_reviewers_votes);
-            
             $listModel = Factory::getApplication()->bootComponent('com_fabrik')->getMVCFactory()->createModel("list", "FabrikFEModel");
+
+            $listId = $request->req_list_id;
 			$listModel->setId($listId);
 
 			$formParams = $listModel->getFormModel()->getParams();
             $approvalByVote = (bool) $formParams->get("workflow_approval_by_vote");
-            $hasPermission = !in_array(false, FabrikWorker::getPluginManager()->runPlugins("onHasPermissionMod", $listModel->getFormModel(), "form", $listId, $request->req_request_type_id, json_decode($request->form_Data, true), $listModel));
+            $canApproveRequests = !in_array(false, FabrikWorker::getPluginManager()->runPlugins("canApproveRequests", $listModel->getFormModel(), "form", $request));
 
-            if(!$hasPermission || ($approvalByVote && in_array($user->id, $reviewersVotes))) continue;
+            if(!$canApproveRequests) continue;
 
             $data[$listId]++;
             self::$count++;
