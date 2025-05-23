@@ -16,15 +16,16 @@
 }
 
 .mod-workflow-notification #qtn-notifications {
-    padding: 6px 12px;
     border-radius: 50%;
-    height: 36px;
+    min-height: 36px;
+    min-width: 36px;
     color: #fff !important;
     z-index: 100;
     font-size: 12px;
     display: flex;
     align-self: center;
     align-items: center;
+    justify-content: center;
 }
 
 .mod-workflow-notification .g-menu-item span:hover {
