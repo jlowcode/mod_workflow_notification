@@ -24,8 +24,9 @@ class ModWorkflowNotificationHelper
         JModelLegacy::addIncludePath(JPATH_ROOT . "/components/com_fabrik/models");
         $db = Factory::getContainer()->get("DatabaseDriver");
         $user = Factory::getApplication()->getIdentity();
-        
-        if($user->guest) return;
+        $isAdmin = $user->authorise('core.admin');
+
+        if($user->guest || $isAdmin) return;
 
         $query = $db->getQuery(true);
         $query->select($db->qn(["r.req_id", "r.req_request_type_id", "r.req_list_id", "r.form_Data", "r.req_reviewers_votes", "r.req_owner_id", "r.req_user_id"]))
