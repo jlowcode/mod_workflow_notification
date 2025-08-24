@@ -24,15 +24,16 @@ $user = Factory::getUser();
 $status = $user->guest;
 
 $notifications = ModWorkflowNotificationHelper::getNotifications($params);
+$numberNotifications = ModWorkflowNotificationHelper::$count;
 
 $style = $notifications == false ? 'background-color: #c2c1c1' : 'background-color: rgba(179, 38, 30, 1)';
 $display = $notifications == false ? 'd-none' : '';
-$count = ModWorkflowNotificationHelper::$count > 99 ? '+99' : ModWorkflowNotificationHelper::$count;
+$count = $numberNotifications > 99 ? '+99' : $numberNotifications;
 
 ?>
 
 <?php if(!$user->guest) : ?>
-    <nav class='g-main-nav' data-g-hover-expand='true'>
+    <nav class='g-main-nav mod-workflow-notification' data-g-hover-expand='true'>
         <ul class='g-toplevel'>
             <li class='g-menu-item g-menu-item-255 g-menu-item-type-separator g-parent g-standard'>
                 <div class='g-menu-item-container' data-g-menuparent=''> <span class='g-separator g-menu-item-content'>
@@ -47,7 +48,19 @@ $count = ModWorkflowNotificationHelper::$count > 99 ? '+99' : ModWorkflowNotific
                     <li class='g-dropdown-column'>
                         <div class='g-grid'>
                             <div class='g-block size-100'>
-                                <ul class='g-sublevel'><?php echo $notifications ?></ul>
+                                <ul class='g-sublevel'>
+                                    <?php foreach ($notifications as $listId => $qtd) : ?>
+                                            <?php $dataToShow = ModWorkflowNotificationHelper::getListParams($listId); ?>
+
+                                            <li class='g-menu-item g-menu-item-type-url g-menu-item-340 '> 
+                                                <a class='g-menu-item-container' href='/<?php echo $dataToShow['listUrl']; ?>' target='_self' rel='noopener noreferrer'> 
+                                                    <span class='g-menu-item-content'>
+                                                        <span class='g-menu-item-title'><?php echo $dataToShow['label']?>(<?php echo $qtd; ?>)</span>
+                                                    </span>
+                                                </a>
+                                            </li>
+                                    <?php endforeach ?>
+                                </ul>
                             </div>
                         </div>
                     </li>

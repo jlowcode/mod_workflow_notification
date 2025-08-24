@@ -1,7 +1,7 @@
 /*
     Css to module workflow notification
 */
-.bell-notifications {
+.mod-workflow-notification .bell-notifications {
     background-color: rgba(220, 226, 249, 1);
     border-radius: 50%;
     width: 40px;
@@ -11,18 +11,30 @@
     align-self: center;
 }
 
-.bell-notifications img {
+.mod-workflow-notification .bell-notifications img {
     padding: 5px;
 }
 
-#qtn-notifications {
-    padding: 6px 12px;
+.mod-workflow-notification #qtn-notifications {
     border-radius: 50%;
-    height: 36px;
+    min-height: 36px;
+    min-width: 36px;
     color: #fff !important;
     z-index: 100;
     font-size: 12px;
     display: flex;
     align-self: center;
     align-items: center;
+    justify-content: center;
+}
+
+.mod-workflow-notification .g-menu-item span:hover {
+    font-weight: 700 !important;
+}
+
+.mod-workflow-notification.g-main-nav .g-standard .g-dropdown {
+    max-height: 30rem;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    width: 14rem !important;
 }
